@@ -6,7 +6,11 @@ import pl.piotrtrybala.sdk.client.types.*;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.StandardSocketOptions;
+import java.nio.ByteBuffer;
+import java.nio.CharBuffer;
 import java.nio.channels.SocketChannel;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,19 +25,17 @@ public class Client implements BaseClient<User, Session, Collection> {
     }
 
     private void start(String host, int port) {
-
         try {
             SocketChannel socketChannel = SocketChannel.open(new InetSocketAddress(
                     host,
                     port
             ));
+            socketChannel.setOption(StandardSocketOptions.SO_KEEPALIVE, true);
             context = new Context(socketChannel);
         } catch (IOException e) {
             LOGGER.error("client network error: " + e.getMessage());
         }
-
     }
-
 
     @Override
     public boolean handshake(String username, String password) throws SDKException {
@@ -43,9 +45,19 @@ public class Client implements BaseClient<User, Session, Collection> {
                 prepareAuthCommand(username, password)
         ));
 
+        byte[] payload = prepareBytes(commands);
+
+        try {
+            context.write(payload);
 
 
-        return false;
+
+        } catch (IOException e) {
+            throw new SDKException("failed to send data: " + e.getMessage());
+        }
+
+
+        return true;
     }
 
     private String prepareHandshakeCommand() {
@@ -54,6 +66,14 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     private String prepareAuthCommand(String username, String password) {
         return "AUTH " + username + " " + password + ";";
+    }
+
+    private byte[] prepareBytes(List<String> commands) {
+        StringBuilder builder = new StringBuilder();
+        for (String command : commands) {
+            builder.append(command);
+        }
+        return builder.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     @Override
@@ -77,18 +97,18 @@ public class Client implements BaseClient<User, Session, Collection> {
     }
 
     @Override
-    public boolean sendCommand(String command) {
-        return false;
+    public String sendCommand(String command) throws SDKException {
+        return "";
     }
 
     @Override
-    public boolean sendBatchCommand(List<String> command) {
-        return false;
+    public List<String> sendBatchCommand(List<String> command) throws SDKException {
+        return List.of();
     }
 
     @Override
-    public void close() {
-
+    public void close() throws SDKException {
+        this.context.close();
     }
 
 

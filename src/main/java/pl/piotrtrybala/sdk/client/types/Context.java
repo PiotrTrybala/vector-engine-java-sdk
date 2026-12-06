@@ -3,6 +3,7 @@ package pl.piotrtrybala.sdk.client.types;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
@@ -17,6 +18,7 @@ public class Context {
 
     private final SocketChannel channel;
     private final Lock writeLock = new ReentrantLock();
+    private final Lock readLock = new ReentrantLock();
     private final Deque<ByteBuffer> writeQueue = new ArrayDeque<>();
 
     private volatile Session session;
@@ -43,6 +45,31 @@ public class Context {
             }
         } finally {
             writeLock.unlock();
+        }
+    }
+
+    public byte[] read() throws IOException {
+        readLock.lock();
+        try {
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            ByteBuffer buffer = ByteBuffer.allocate(1024);
+
+            int bytesRead;
+            while ((bytesRead = channel.read(buffer)) > 0) {
+                buffer.flip();
+                byte[] chunk = new byte[buffer.remaining()];
+                buffer.get(chunk);
+                output.write(chunk);
+                buffer.clear();
+            }
+
+            if (bytesRead == -1 && output.size() == 0) {
+                return null;
+            }
+
+            return output.toByteArray();
+        } finally {
+            readLock.unlock();
         }
     }
 
