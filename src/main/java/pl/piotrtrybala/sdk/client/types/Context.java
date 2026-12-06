@@ -1,4 +1,4 @@
-package pl.piotrtrybala.sdk;
+package pl.piotrtrybala.sdk.client.types;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -11,18 +11,18 @@ import java.util.Deque;
 import java.util.concurrent.locks.Lock;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class ClientContext {
+public class Context {
 
-    private static final Logger LOGGER = LogManager.getLogger(ClientContext.class.getName());
+    private static final Logger LOGGER = LogManager.getLogger(Context.class.getName());
 
     private final SocketChannel channel;
     private final Lock writeLock = new ReentrantLock();
     private final Deque<ByteBuffer> writeQueue = new ArrayDeque<>();
 
-    private volatile ClientSession session;
-    private volatile ClientCollection collection;
+    private volatile Session session;
+    private volatile Collection collection;
 
-    public ClientContext(SocketChannel channel) {
+    public Context(SocketChannel channel) {
         this.channel = channel;
     }
 

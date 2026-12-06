@@ -1,10 +1,10 @@
-package pl.piotrtrybala.sdk;
+package pl.piotrtrybala.sdk.client.types;
 
-public class ClientCollection {
+public class Collection {
 
     private String collectionName;
 
-    public ClientCollection(String name) {
+    public Collection(String name) {
         this.collectionName = name;
     }
 

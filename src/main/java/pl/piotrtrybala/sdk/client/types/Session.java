@@ -1,13 +1,13 @@
-package pl.piotrtrybala.sdk;
+package pl.piotrtrybala.sdk.client.types;
 
 import java.util.Date;
 
-public class ClientSession {
+public class Session {
 
     private final String sessionToken;
     private final Date createdAt;
 
-    public ClientSession(String sessionToken, Date createdAt) {
+    public Session(String sessionToken, Date createdAt) {
         this.sessionToken = sessionToken;
         this.createdAt = createdAt;
     }
