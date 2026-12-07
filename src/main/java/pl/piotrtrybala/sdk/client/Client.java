@@ -1,18 +1,18 @@
 package pl.piotrtrybala.sdk.client;
 
 import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import pl.piotrtrybala.sdk.client.results.BaseResult;
 import pl.piotrtrybala.sdk.client.types.*;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.StandardSocketOptions;
 import java.nio.ByteBuffer;
-import java.nio.CharBuffer;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.List;
 
 public class Client implements BaseClient<User, Session, Collection> {
@@ -40,16 +40,19 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public boolean handshake(String username, String password) throws SDKException {
-        Gson gson = new Gson();
+        Gson gson = new GsonBuilder()
+                .registerTypeAdapter(Status.class, new StatusAdapter())
+                .registerTypeAdapter(Error.class, new ErrorAdapter())
+                .create();
 
         String handshakeCommand = prepareHandshakeCommand();
         String handshakeResponse = sendCommand(handshakeCommand);
-        BaseResponse baseHandshakeResponse = gson.fromJson(handshakeResponse, BaseResponse.class);
+        BaseResult baseHandshakeResponse = gson.fromJson(handshakeResponse, BaseResult.class);
         System.out.println(baseHandshakeResponse);
 
         String authCommand = prepareAuthCommand(username, password);
         String authResponse = sendCommand(authCommand);
-        BaseResponse baseAuthResponse = gson.fromJson(authResponse, BaseResponse.class);
+        BaseResult baseAuthResponse = gson.fromJson(authResponse, BaseResult.class);
         System.out.println(baseAuthResponse);
 
         return false;
