@@ -1,10 +1,9 @@
 package pl.piotrtrybala.sdk.client;
 
-import com.google.gson.Gson;
-import com.google.gson.GsonBuilder;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import pl.piotrtrybala.sdk.client.results.BaseResult;
+import pl.piotrtrybala.sdk.client.results.AuthResult;
+import pl.piotrtrybala.sdk.client.results.HandshakeResult;
 import pl.piotrtrybala.sdk.client.types.*;
 
 import java.io.IOException;
@@ -40,22 +39,29 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public boolean handshake(String username, String password) throws SDKException {
-        Gson gson = new GsonBuilder()
-                .registerTypeAdapter(Status.class, new StatusAdapter())
-                .registerTypeAdapter(Error.class, new ErrorAdapter())
-                .create();
-
         String handshakeCommand = prepareHandshakeCommand();
         String handshakeResponse = sendCommand(handshakeCommand);
-        BaseResult baseHandshakeResponse = gson.fromJson(handshakeResponse, BaseResult.class);
-        System.out.println(baseHandshakeResponse);
+        HandshakeResult handshakeResult = new HandshakeResult().to(handshakeResponse);
+        if (handshakeResult.getStatus() != Status.OK) {
+            throw new SDKException(handshakeResult.getStatus().getStatus() + ": " + handshakeResult.getError().getMessage());
+        }
 
         String authCommand = prepareAuthCommand(username, password);
         String authResponse = sendCommand(authCommand);
-        BaseResult baseAuthResponse = gson.fromJson(authResponse, BaseResult.class);
-        System.out.println(baseAuthResponse);
+        AuthResult authResult = new AuthResult().to(authResponse);
+        if (authResult.getStatus() != Status.OK) {
+            throw new SDKException(authResult.getStatus().getStatus() + ": " + handshakeResult.getError().getMessage());
+        }
 
-        return false;
+        this.context.setSession(new Session(
+                new User(
+                        authResult.getUserId(),
+                        authResult.getUsername()
+                ),
+                authResult.getSessionToken()
+        ));
+
+        return true;
     }
 
     private String prepareHandshakeCommand() {
@@ -85,12 +91,12 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public User currentUser() {
-        return null;
+        return this.context.getSession().getUser();
     }
 
     @Override
     public Session currentSession() {
-        return null;
+        return this.context.getSession();
     }
 
     @Override
@@ -122,6 +128,9 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public void close() throws SDKException {
+        if (this.context == null) {
+            throw new SDKException("failed to close client connection.");
+        }
         this.context.close();
     }
 

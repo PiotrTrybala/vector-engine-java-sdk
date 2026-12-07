@@ -17,7 +17,7 @@ public class ErrorAdapter implements JsonSerializer<Error>, JsonDeserializer<Err
 
         String value = jsonElement.getAsString();
         for (Error error : Error.values()) {
-            if (error.getError().equals(value)) {
+            if (error.getMessage().equals(value)) {
                 return error;
             }
         }
@@ -28,6 +28,6 @@ public class ErrorAdapter implements JsonSerializer<Error>, JsonDeserializer<Err
     @Override
     public JsonElement serialize(Error error, Type type, JsonSerializationContext jsonSerializationContext) {
         if (error == null) return null;
-        return new JsonPrimitive(error.getError());
+        return new JsonPrimitive(error.getMessage());
     }
 }

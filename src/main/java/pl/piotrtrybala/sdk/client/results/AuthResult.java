@@ -4,15 +4,18 @@ import java.util.HashMap;
 
 public class AuthResult extends BaseResult implements ResultBuilder<AuthResult> {
 
-    private final int userId;
-    private final String username;
-    private final String sessionToken;
+    private int userId;
+    private String username;
+    private String sessionToken;
 
-    public AuthResult(int userId, String username, String sessionToken) {
+    private AuthResult(BaseResult result, int userId, String username, String sessionToken) {
+        super(result);
         this.userId = userId;
         this.username = username;
         this.sessionToken = sessionToken;
     }
+
+    public AuthResult() {}
 
     @Override
     public AuthResult to(String rawResult) {
@@ -21,11 +24,11 @@ public class AuthResult extends BaseResult implements ResultBuilder<AuthResult> 
 
         HashMap<String, Object> data = result.getData();
 
-        int userId = (int) data.get("userId");
+        int userId = Integer.parseInt((String) data.get("userId"));
         String username = (String) data.get("username");
         String sessionToken = (String) data.get("sessionToken");
 
-        return new AuthResult(userId, username, sessionToken);
+        return new AuthResult(result, userId, username, sessionToken);
     }
 
     public int getUserId() {

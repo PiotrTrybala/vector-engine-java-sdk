@@ -22,6 +22,12 @@ public class BaseResult {
 
     public BaseResult() {}
 
+    protected BaseResult(BaseResult result) {
+        this.status = result.status;
+        this.error = result.error;
+        this.data = result.data;
+    }
+
     @Override
     public String toString() {
         return "BaseResponse{" +

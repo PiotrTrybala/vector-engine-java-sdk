@@ -36,6 +36,14 @@ public class Context {
         return this.session != null;
     }
 
+    public Session getSession() {
+        return session;
+    }
+
+    public void setSession(Session session) {
+        this.session = session;
+    }
+
     public void write(byte[] data) throws IOException {
         writeLock.lock();
         try {

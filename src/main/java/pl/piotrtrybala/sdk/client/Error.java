@@ -13,7 +13,7 @@ public enum Error {
         this.message = message;
     }
 
-    public String getError() {
+    public String getMessage() {
         return message;
     }
 }
