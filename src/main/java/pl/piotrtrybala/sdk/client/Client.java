@@ -45,27 +45,25 @@ public class Client implements BaseClient<User, Session, Collection> {
                 prepareAuthCommand(username, password)
         ));
 
-        byte[] payload = prepareBytes(commands);
+        for (String command : commands) {
+            String response = sendCommand(command);
 
-        try {
-            context.write(payload);
-
-
-
-        } catch (IOException e) {
-            throw new SDKException("failed to send data: " + e.getMessage());
+            System.out.println("Response = " + response);
         }
 
-
-        return true;
+        return false;
     }
 
     private String prepareHandshakeCommand() {
-        return "HANDSHAKE";
+        return "HANDSHAKE;";
     }
 
     private String prepareAuthCommand(String username, String password) {
         return "AUTH " + username + " " + password + ";";
+    }
+
+    private byte[] prepareCommandBytes(String command) {
+        return command.getBytes(StandardCharsets.UTF_8);
     }
 
     private byte[] prepareBytes(List<String> commands) {
@@ -98,7 +96,19 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public String sendCommand(String command) throws SDKException {
-        return "";
+
+        byte[] commandBytes = prepareCommandBytes(command);
+
+        try {
+            context.write(commandBytes);
+
+            ByteBuffer buffer = ByteBuffer.allocate(32000);
+            this.context.getChannel().read(buffer);
+
+            return new String(buffer.array(), StandardCharsets.UTF_8).trim();
+        } catch(IOException e) {
+            throw new SDKException("failed to send command: " + e.getMessage());
+        }
     }
 
     @Override
