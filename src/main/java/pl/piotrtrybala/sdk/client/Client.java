@@ -1,5 +1,6 @@
 package pl.piotrtrybala.sdk.client;
 
+import com.google.gson.Gson;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import pl.piotrtrybala.sdk.client.types.*;
@@ -39,17 +40,17 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public boolean handshake(String username, String password) throws SDKException {
+        Gson gson = new Gson();
 
-        List<String> commands = new ArrayList<>(List.of(
-                prepareHandshakeCommand(),
-                prepareAuthCommand(username, password)
-        ));
+        String handshakeCommand = prepareHandshakeCommand();
+        String handshakeResponse = sendCommand(handshakeCommand);
+        BaseResponse baseHandshakeResponse = gson.fromJson(handshakeResponse, BaseResponse.class);
+        System.out.println(baseHandshakeResponse);
 
-        for (String command : commands) {
-            String response = sendCommand(command);
-
-            System.out.println("Response = " + response);
-        }
+        String authCommand = prepareAuthCommand(username, password);
+        String authResponse = sendCommand(authCommand);
+        BaseResponse baseAuthResponse = gson.fromJson(authResponse, BaseResponse.class);
+        System.out.println(baseAuthResponse);
 
         return false;
     }
