@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import pl.piotrtrybala.sdk.client.results.AuthResult;
 import pl.piotrtrybala.sdk.client.results.HandshakeResult;
+import pl.piotrtrybala.sdk.client.results.QueryResult;
 import pl.piotrtrybala.sdk.client.results.UseResult;
 import pl.piotrtrybala.sdk.client.types.*;
 
@@ -69,6 +70,10 @@ public class Client implements BaseClient<User, Session, Collection> {
         return "HANDSHAKE;";
     }
 
+    private String prepareQueryCommand(String sessionToken) {
+        return "QUERY " + sessionToken + ";";
+    }
+
     private String prepareAuthCommand(String username, String password) {
         return "AUTH " + username + " " + password + ";";
     }
@@ -130,14 +135,23 @@ public class Client implements BaseClient<User, Session, Collection> {
     @Override
     public Collection collection(String name) throws SDKException {
 
-        String useCommand = prepareUseCommand(name);
-        String useCommandResponse = sendCommand(useCommand);
+        if (!this.context.isAuthenticated()) {
+            throw new SDKException("client is not authenticated");
+        }
 
-        UseResult useResult = new UseResult().to(name);
+        String queryCommand = prepareQueryCommand(this.context.getSession().getSessionToken());
+        String queryCommandResult = sendCommand(queryCommand);
+        QueryResult queryResult = new QueryResult().to(queryCommandResult);
+        if (queryResult.getStatus() != Status.OK) {
+            throw new SDKException(queryResult.getStatus().getStatus() + ": " + queryResult.getError().getMessage());
+        }
+
+        String useCommand = prepareUseCommand(name);
+        String useCommandResult = sendCommand(useCommand);
+        UseResult useResult = new UseResult().to(useCommandResult);
         if (useResult.getStatus() != Status.OK) {
             throw new SDKException(useResult.getStatus().getStatus() + ": " + useResult.getError().getMessage());
         }
-
 
 
         return null;
