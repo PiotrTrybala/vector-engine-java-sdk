@@ -16,7 +16,7 @@ public interface BaseClient<U, S, C> {
     String sendCommand(String command) throws SDKException;
     List<String> sendBatchCommand(List<String> command) throws SDKException;
 
-    Collection collection(String name);
+    Collection collection(String name) throws SDKException;
 
     void close() throws SDKException;
 }

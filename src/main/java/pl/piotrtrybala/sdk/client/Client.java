@@ -4,6 +4,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import pl.piotrtrybala.sdk.client.results.AuthResult;
 import pl.piotrtrybala.sdk.client.results.HandshakeResult;
+import pl.piotrtrybala.sdk.client.results.UseResult;
 import pl.piotrtrybala.sdk.client.types.*;
 
 import java.io.IOException;
@@ -127,8 +128,23 @@ public class Client implements BaseClient<User, Session, Collection> {
     }
 
     @Override
-    public Collection collection(String name) {
+    public Collection collection(String name) throws SDKException {
+
+        String useCommand = prepareUseCommand(name);
+        String useCommandResponse = sendCommand(useCommand);
+
+        UseResult useResult = new UseResult().to(name);
+        if (useResult.getStatus() != Status.OK) {
+            throw new SDKException(useResult.getStatus().getStatus() + ": " + useResult.getError().getMessage());
+        }
+
+
+
         return null;
+    }
+
+    private String prepareUseCommand(String collectionName) {
+        return "USE " + collectionName + ";";
     }
 
     @Override
