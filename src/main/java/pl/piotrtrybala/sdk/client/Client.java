@@ -127,6 +127,11 @@ public class Client implements BaseClient<User, Session, Collection> {
     }
 
     @Override
+    public Collection collection(String name) {
+        return null;
+    }
+
+    @Override
     public void close() throws SDKException {
         if (this.context == null) {
             throw new SDKException("failed to close client connection.");

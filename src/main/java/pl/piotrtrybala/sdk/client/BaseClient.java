@@ -1,5 +1,6 @@
 package pl.piotrtrybala.sdk.client;
 
+import pl.piotrtrybala.sdk.client.types.Collection;
 import pl.piotrtrybala.sdk.client.types.SDKException;
 
 import java.util.List;
@@ -14,6 +15,8 @@ public interface BaseClient<U, S, C> {
 
     String sendCommand(String command) throws SDKException;
     List<String> sendBatchCommand(List<String> command) throws SDKException;
+
+    Collection collection(String name);
 
     void close() throws SDKException;
 }
