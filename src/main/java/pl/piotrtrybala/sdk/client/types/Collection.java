@@ -20,14 +20,11 @@ public class Collection {
         return collectionName;
     }
 
-    public InsertResult insert(Embedding embedding) {
-
-
-
-
-
-
-        return null;
+    public InsertResult insert(Embedding embedding) throws SDKException {
+        return client.insert(
+                collectionName,
+                embedding
+        );
     }
 
     public UpdateResult update(UpdateType type, UpdateEntity entity, Id id) {

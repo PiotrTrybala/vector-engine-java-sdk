@@ -146,7 +146,6 @@ public class Client implements BaseClient<User, Session, Collection> {
             throw new SDKException(result.getStatus().getStatus() + ": " + result.getError().getMessage());
         }
 
-
         return result;
     }
 
