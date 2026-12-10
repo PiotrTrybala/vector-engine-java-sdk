@@ -1,14 +1,18 @@
 package pl.piotrtrybala.sdk.client.types;
 
+import pl.piotrtrybala.sdk.client.BaseClient;
+import pl.piotrtrybala.sdk.client.Client;
 import pl.piotrtrybala.sdk.client.results.InsertResult;
 import pl.piotrtrybala.sdk.client.results.SelectResult;
 import pl.piotrtrybala.sdk.client.results.UpdateResult;
 
 public class Collection {
 
-    private String collectionName;
+    private final String collectionName;
+    private final Client client;
 
-    public Collection(String name) {
+    public Collection(Client client, String name) {
+        this.client = client;
         this.collectionName = name;
     }
 
@@ -16,11 +20,13 @@ public class Collection {
         return collectionName;
     }
 
-    public void setCollectionName(String collectionName) {
-        this.collectionName = collectionName;
-    }
-
     public InsertResult insert(Embedding embedding) {
+
+
+
+
+
+
         return null;
     }
 

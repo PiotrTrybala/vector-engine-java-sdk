@@ -152,8 +152,10 @@ public class Client implements BaseClient<User, Session, Collection> {
             throw new SDKException(useResult.getStatus().getStatus() + ": " + useResult.getError().getMessage());
         }
 
-        return new Collection(name);
+        return new Collection(this, name);
     }
+
+
 
     private String prepareUseCommand(String collectionName) {
         return "USE " + collectionName + ";";
