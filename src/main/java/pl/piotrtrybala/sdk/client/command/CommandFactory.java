@@ -1,12 +1,13 @@
 package pl.piotrtrybala.sdk.client.command;
 
 import pl.piotrtrybala.sdk.client.types.ContentType;
+import pl.piotrtrybala.sdk.client.types.SDKException;
 
 import java.util.HashMap;
 
 public class CommandFactory {
 
-    public static String prepareCommand(CommandType type, HashMap<String, Object> parameters) throws Exception {
+    public static String prepareCommand(CommandType type, HashMap<String, Object> parameters) throws SDKException {
         String command = "";
 
         switch(type) {
@@ -17,18 +18,18 @@ public class CommandFactory {
 
                 String username = parameters.get("username").toString();
                 if (username == null) {
-                    throw new Exception("missing parameter: username");
+                    throw new SDKException("missing parameter: username");
                 }
                 String password = parameters.get("password").toString();
                 if (password == null) {
-                    throw new Exception("missing parameter: password");
+                    throw new SDKException("missing parameter: password");
                 }
                 return "AUTH " + username + " " + password + ";";
             }
             case QUERY -> {
                 String sessionToken = parameters.get("sessionToken").toString();
                 if (sessionToken == null) {
-                    throw new Exception("missing parameter: sessionToken");
+                    throw new SDKException("missing parameter: sessionToken");
                 }
                 return "QUERY " + sessionToken + ";";
             }
@@ -36,7 +37,7 @@ public class CommandFactory {
 
                 String collectionName = parameters.get("collectionName").toString();
                 if (collectionName == null) {
-                    throw new Exception("missing parameter: collectionName");
+                    throw new SDKException("missing parameter: collectionName");
                 }
 
                 return "USE " + collectionName + ";";
@@ -45,17 +46,17 @@ public class CommandFactory {
 
                 String collectionName = parameters.get("collectionName").toString();
                 if (collectionName == null) {
-                    throw new Exception("missing parameter: collectionName");
+                    throw new SDKException("missing parameter: collectionName");
                 }
 
                 String contentType = parameters.get("contentType").toString();
                 if (contentType == null) {
-                    throw new Exception("missing parameter: contentType");
+                    throw new SDKException("missing parameter: contentType");
                 }
 
                 String content = parameters.get("content").toString();
                 if (content == null) {
-                    throw new Exception("missing parameter: content");
+                    throw new SDKException("missing parameter: content");
                 }
 
                 return "INSERT INTO " + collectionName + " TYPE " + contentType + " BEGIN `" + content + "` END;";

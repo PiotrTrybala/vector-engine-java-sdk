@@ -2,10 +2,9 @@ package pl.piotrtrybala.sdk.client;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import pl.piotrtrybala.sdk.client.results.AuthResult;
-import pl.piotrtrybala.sdk.client.results.HandshakeResult;
-import pl.piotrtrybala.sdk.client.results.QueryResult;
-import pl.piotrtrybala.sdk.client.results.UseResult;
+import pl.piotrtrybala.sdk.client.command.CommandFactory;
+import pl.piotrtrybala.sdk.client.command.CommandType;
+import pl.piotrtrybala.sdk.client.results.*;
 import pl.piotrtrybala.sdk.client.types.*;
 
 import java.io.IOException;
@@ -14,7 +13,9 @@ import java.net.StandardSocketOptions;
 import java.nio.ByteBuffer;
 import java.nio.channels.SocketChannel;
 import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class Client implements BaseClient<User, Session, Collection> {
 
@@ -41,14 +42,14 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public boolean handshake(String username, String password) throws SDKException {
-        String handshakeCommand = prepareHandshakeCommand();
+        String handshakeCommand = CommandFactory.prepareCommand(CommandType.HANDSHAKE, new HashMap<>());
         String handshakeResponse = sendCommand(handshakeCommand);
         HandshakeResult handshakeResult = new HandshakeResult().to(handshakeResponse);
         if (handshakeResult.getStatus() != Status.OK) {
             throw new SDKException(handshakeResult.getStatus().getStatus() + ": " + handshakeResult.getError().getMessage());
         }
 
-        String authCommand = prepareAuthCommand(username, password);
+        String authCommand = CommandFactory.prepareCommand(CommandType.AUTH, new HashMap<>(Map.of("username", username, "password", password)));
         String authResponse = sendCommand(authCommand);
         AuthResult authResult = new AuthResult().to(authResponse);
         if (authResult.getStatus() != Status.OK) {
@@ -66,28 +67,8 @@ public class Client implements BaseClient<User, Session, Collection> {
         return true;
     }
 
-    private String prepareHandshakeCommand() {
-        return "HANDSHAKE;";
-    }
-
-    private String prepareQueryCommand(String sessionToken) {
-        return "QUERY " + sessionToken + ";";
-    }
-
-    private String prepareAuthCommand(String username, String password) {
-        return "AUTH " + username + " " + password + ";";
-    }
-
     private byte[] prepareCommandBytes(String command) {
         return command.getBytes(StandardCharsets.UTF_8);
-    }
-
-    private byte[] prepareBytes(List<String> commands) {
-        StringBuilder builder = new StringBuilder();
-        for (String command : commands) {
-            builder.append(command);
-        }
-        return builder.toString().getBytes(StandardCharsets.UTF_8);
     }
 
     @Override
@@ -138,14 +119,8 @@ public class Client implements BaseClient<User, Session, Collection> {
             throw new SDKException("client is not authenticated");
         }
 
-        String queryCommand = prepareQueryCommand(this.context.getSession().getSessionToken());
-        String queryCommandResult = sendCommand(queryCommand);
-        QueryResult queryResult = new QueryResult().to(queryCommandResult);
-        if (queryResult.getStatus() != Status.OK) {
-            throw new SDKException(queryResult.getStatus().getStatus() + ": " + queryResult.getError().getMessage());
-        }
-
-        String useCommand = prepareUseCommand(name);
+        this.query();
+        String useCommand = CommandFactory.prepareCommand(CommandType.USE, new HashMap<>(Map.of("collectionName", name)));
         String useCommandResult = sendCommand(useCommand);
         UseResult useResult = new UseResult().to(useCommandResult);
         if (useResult.getStatus() != Status.OK) {
@@ -155,10 +130,33 @@ public class Client implements BaseClient<User, Session, Collection> {
         return new Collection(this, name);
     }
 
+    @Override
+    public InsertResult insert(String collectionName, Embedding embedding) throws SDKException {
+        this.query();
+
+        String insertCommand = CommandFactory.prepareCommand(CommandType.INSERT, new HashMap<>(Map.of(
+                "collectionName", collectionName,
+                "contentType", embedding.getType().toString(),
+                "content", embedding.getValue()
+        )));
+        String insertCommandResponse = sendCommand(insertCommand);
+
+        InsertResult result = new InsertResult().to(insertCommandResponse);
+        if (result.error()) {
+            throw new SDKException(result.getStatus().getStatus() + ": " + result.getError().getMessage());
+        }
 
 
-    private String prepareUseCommand(String collectionName) {
-        return "USE " + collectionName + ";";
+        return result;
+    }
+
+    private void query() throws SDKException {
+        String queryCommand = CommandFactory.prepareCommand(CommandType.QUERY, new HashMap<>(Map.of("sessionToken", this.context.getSession().getSessionToken())));
+        String queryCommandResult = sendCommand(queryCommand);
+        QueryResult queryResult = new QueryResult().to(queryCommandResult);
+        if (queryResult.getStatus() != Status.OK) {
+            throw new SDKException(queryResult.getStatus().getStatus() + ": " + queryResult.getError().getMessage());
+        }
     }
 
     @Override

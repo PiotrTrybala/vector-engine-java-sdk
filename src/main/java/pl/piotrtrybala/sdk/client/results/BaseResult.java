@@ -48,4 +48,12 @@ public class BaseResult {
     protected HashMap<String, Object> getData() {
         return data;
     }
+
+    public boolean ok() {
+        return this.status == Status.OK;
+    }
+
+    public boolean error() {
+        return this.status != Status.OK;
+    }
 }
