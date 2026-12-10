@@ -134,7 +134,6 @@ public class Client implements BaseClient<User, Session, Collection> {
 
     @Override
     public Collection collection(String name) throws SDKException {
-
         if (!this.context.isAuthenticated()) {
             throw new SDKException("client is not authenticated");
         }
@@ -153,8 +152,7 @@ public class Client implements BaseClient<User, Session, Collection> {
             throw new SDKException(useResult.getStatus().getStatus() + ": " + useResult.getError().getMessage());
         }
 
-
-        return null;
+        return new Collection(name);
     }
 
     private String prepareUseCommand(String collectionName) {
@@ -168,58 +166,4 @@ public class Client implements BaseClient<User, Session, Collection> {
         }
         this.context.close();
     }
-
-
-//
-//    private Context context;
-//
-//    private final int port;
-//    private final String host;
-//
-//    public Client(int port, String host) {
-//        this.port = port;
-//        this.host = host;
-//
-//        this.start();
-//    }
-//
-//    @Override
-//    public void start() {
-//        try {
-//            SocketChannel socketChannel = SocketChannel.open(new InetSocketAddress(
-//                    this.host,
-//                    this.port
-//            ));
-//            context = new Context(socketChannel);
-//        } catch (IOException e) {
-//            LOGGER.error("client network error: " + e.getMessage());
-//        }
-//    }
-//
-//    @Override
-//    public boolean handshake(String username, String password) {
-//
-//
-//
-//        return true;
-//    }
-//
-//    @Override
-//    public boolean open() {
-//        return false;
-//    }
-//
-//    @Override
-//    public User currentUser() {
-//        return null;
-//    }
-//
-//    @Override
-//    public void send(String command) {
-//
-//    }
-//
-//    public Context getContext() {
-//        return context;
-//    }
 }
