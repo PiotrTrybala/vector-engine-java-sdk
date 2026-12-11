@@ -1,20 +1,23 @@
 package pl.piotrtrybala.sdk.client.types;
 
-public class Embedding implements UpdateEntity {
+import org.w3c.dom.Entity;
 
-    private final ContentType type;
-    private final Object value;
-
-    public Embedding(ContentType type, String value) {
-        this.type = type;
-        this.value = value;
-    }
-
-    public ContentType getType() {
-        return type;
-    }
-
-    public Object getValue() {
-        return value;
-    }
+public interface Embedding  {
+    Object getValue();
+    ContentType getType();
+//    private final ContentType type;
+//    private final Object value;
+//
+//    public Embedding(ContentType type, T value) {
+//        this.type = type;
+//        this.value = value;
+//    }
+//
+//    public ContentType getType() {
+//        return type;
+//    }
+//
+//    public T getValue() {
+//        return value;
+//    }
 }

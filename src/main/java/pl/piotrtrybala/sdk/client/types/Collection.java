@@ -27,13 +27,18 @@ public class Collection {
         );
     }
 
-    public UpdateResult update(UpdateType type, UpdateEntity entity, Id id) {
+    public UpdateResult updateMetadata(Id id, Metadata metadata) {
+        return null;
+    }
+
+    public UpdateResult updateEmbedding(Id id, Embedding embedding) {
         return null;
     }
 
     public SelectResult select() {
         return null;
     }
+
 
 
 
