@@ -6,6 +6,8 @@ import pl.piotrtrybala.sdk.client.results.InsertResult;
 import pl.piotrtrybala.sdk.client.results.SelectResult;
 import pl.piotrtrybala.sdk.client.results.UpdateResult;
 
+import java.util.HashMap;
+
 public class Collection {
 
     private final String collectionName;
@@ -27,7 +29,7 @@ public class Collection {
         );
     }
 
-    public UpdateResult updateMetadata(Id id, Metadata metadata) {
+    public UpdateResult updateMetadata(Id id, HashMap<String, Object> metadata) {
         return null;
     }
 
@@ -35,7 +37,15 @@ public class Collection {
         return null;
     }
 
-    public SelectResult select() {
+    public SelectResult selectAll() {
+        return null;
+    }
+
+    public SelectResult selectText() {
+        return null;
+    }
+
+    public SelectResult selectMetadata() {
         return null;
     }
 
