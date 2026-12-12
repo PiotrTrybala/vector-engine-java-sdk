@@ -1,6 +1,9 @@
-package pl.piotrtrybala.sdk.results;
+package pl.piotrtrybala.sdk.results.types;
 
-public class UpdateResult extends BaseResult implements ResultBuilder<UpdateResult> {
+import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Result;
+
+public class UpdateResult extends BaseResult implements Result<UpdateResult> {
 
     public UpdateResult() {}
 

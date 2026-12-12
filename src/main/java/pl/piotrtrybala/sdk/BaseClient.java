@@ -2,8 +2,9 @@ package pl.piotrtrybala.sdk;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import pl.piotrtrybala.sdk.results.InsertResult;
-import pl.piotrtrybala.sdk.results.UpdateResult;
+import pl.piotrtrybala.sdk.embeddings.Embedding;
+import pl.piotrtrybala.sdk.results.types.InsertResult;
+import pl.piotrtrybala.sdk.results.types.UpdateResult;
 import pl.piotrtrybala.sdk.types.*;
 
 import java.io.IOException;

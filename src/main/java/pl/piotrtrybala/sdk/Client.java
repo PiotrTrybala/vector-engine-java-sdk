@@ -1,7 +1,5 @@
 package pl.piotrtrybala.sdk;
 
-import pl.piotrtrybala.sdk.results.InsertResult;
-import pl.piotrtrybala.sdk.results.UpdateResult;
 import pl.piotrtrybala.sdk.types.*;
 
 import java.io.IOException;

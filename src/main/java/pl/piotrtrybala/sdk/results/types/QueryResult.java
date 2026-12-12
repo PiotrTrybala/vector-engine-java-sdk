@@ -1,6 +1,9 @@
-package pl.piotrtrybala.sdk.results;
+package pl.piotrtrybala.sdk.results.types;
 
-public class QueryResult extends BaseResult implements ResultBuilder<QueryResult> {
+import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Result;
+
+public class QueryResult extends BaseResult implements Result<QueryResult> {
 
     public QueryResult() {}
 

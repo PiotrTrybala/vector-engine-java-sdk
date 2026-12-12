@@ -1,7 +1,9 @@
-package pl.piotrtrybala.sdk.types;
+package pl.piotrtrybala.sdk;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import pl.piotrtrybala.sdk.types.Collection;
+import pl.piotrtrybala.sdk.types.Session;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

@@ -1,7 +1,7 @@
 package pl.piotrtrybala.sdk.command.types;
 
 import pl.piotrtrybala.sdk.command.CommandBuilder;
-import pl.piotrtrybala.sdk.types.EmbeddingType;
+import pl.piotrtrybala.sdk.embeddings.EmbeddingType;
 
 import java.nio.charset.StandardCharsets;
 

@@ -1,6 +1,9 @@
-package pl.piotrtrybala.sdk.results;
+package pl.piotrtrybala.sdk.results.types;
 
-public class UseResult extends BaseResult implements ResultBuilder<UseResult> {
+import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Result;
+
+public class UseResult extends BaseResult implements Result<UseResult> {
 
     public UseResult() {}
 

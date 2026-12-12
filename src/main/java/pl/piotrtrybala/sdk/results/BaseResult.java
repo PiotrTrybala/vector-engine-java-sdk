@@ -28,15 +28,6 @@ public class BaseResult {
         this.data = result.data;
     }
 
-    @Override
-    public String toString() {
-        return "BaseResponse{" +
-                "status='" + status + '\'' +
-                ", error='" + error + '\'' +
-                ", data=" + data +
-                '}';
-    }
-
     public Status getStatus() {
         return status;
     }
@@ -45,7 +36,7 @@ public class BaseResult {
         return error;
     }
 
-    protected HashMap<String, Object> getData() {
+    public HashMap<String, Object> getData() {
         return data;
     }
 

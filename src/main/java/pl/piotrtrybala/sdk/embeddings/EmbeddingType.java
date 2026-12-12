@@ -1,4 +1,4 @@
-package pl.piotrtrybala.sdk.types;
+package pl.piotrtrybala.sdk.embeddings;
 
 public enum EmbeddingType {
     TEXT("TEXT"),;

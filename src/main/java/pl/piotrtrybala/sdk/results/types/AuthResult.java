@@ -1,8 +1,11 @@
-package pl.piotrtrybala.sdk.results;
+package pl.piotrtrybala.sdk.results.types;
+
+import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Result;
 
 import java.util.HashMap;
 
-public class AuthResult extends BaseResult implements ResultBuilder<AuthResult> {
+public class AuthResult extends BaseResult implements Result<AuthResult> {
 
     private int userId;
     private String username;
@@ -18,9 +21,9 @@ public class AuthResult extends BaseResult implements ResultBuilder<AuthResult> 
     public AuthResult() {}
 
     @Override
-    public AuthResult to(String rawResult) {
+    public AuthResult to(String source) {
 
-        BaseResult result = GSON.fromJson(rawResult, BaseResult.class);
+        BaseResult result = GSON.fromJson(source, BaseResult.class);
 
         HashMap<String, Object> data = result.getData();
 

@@ -1,9 +1,10 @@
 package pl.piotrtrybala.sdk.types;
 
 import pl.piotrtrybala.sdk.SDK;
-import pl.piotrtrybala.sdk.results.InsertResult;
-import pl.piotrtrybala.sdk.results.SelectResult;
-import pl.piotrtrybala.sdk.results.UpdateResult;
+import pl.piotrtrybala.sdk.embeddings.Embedding;
+import pl.piotrtrybala.sdk.results.types.InsertResult;
+import pl.piotrtrybala.sdk.results.types.SelectResult;
+import pl.piotrtrybala.sdk.results.types.UpdateResult;
 
 public class Collection {
 
