@@ -5,10 +5,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.core.tools.picocli.CommandLine;
 import pl.piotrtrybala.sdk.command.CommandBuilderRegistry;
 import pl.piotrtrybala.sdk.command.CommandType;
-import pl.piotrtrybala.sdk.command.types.AuthCommandBuilder;
-import pl.piotrtrybala.sdk.command.types.InsertCommandBuilder;
-import pl.piotrtrybala.sdk.command.types.QueryCommandBuilder;
-import pl.piotrtrybala.sdk.command.types.UpdateCommandBuilder;
+import pl.piotrtrybala.sdk.command.types.*;
 import pl.piotrtrybala.sdk.embeddings.Embedding;
 import pl.piotrtrybala.sdk.results.Result;
 import pl.piotrtrybala.sdk.results.types.*;
@@ -24,6 +21,9 @@ import java.util.List;
 import java.util.Objects;
 
 public class BaseClient implements Client {
+
+    private static final int DEFAULT_SELECT_OFFSET = 0;
+    private static final int DEFAULT_SELECT_LIMIT = 5;
 
     private static final Logger LOGGER = LogManager.getLogger(BaseClient.class);
 
@@ -105,7 +105,7 @@ public class BaseClient implements Client {
     }
 
     @Override
-    public boolean open() throws SDKException {
+    public boolean open() {
         return context.getChannel().isOpen();
     }
 
@@ -152,7 +152,7 @@ public class BaseClient implements Client {
         }
     }
 
-    InsertResult insert(String collectionName, Embedding embedding) throws SDKException {
+    public InsertResult insert(String collectionName, Embedding embedding) throws SDKException {
         this.dispatchQueryCommand();
 
         String insertCommand = Objects.requireNonNull(
@@ -168,7 +168,7 @@ public class BaseClient implements Client {
         return result;
     }
 
-    UpdateResult updateMetadata(String collectionName, Id id, Metadata metadata, String where) throws SDKException {
+    public UpdateResult updateMetadata(String collectionName, Id id, Metadata metadata, String where) throws SDKException {
         String updateCommand = Objects.requireNonNull(
                         (UpdateCommandBuilder) CommandBuilderRegistry.getBuilder(CommandType.UPDATE)
                 ).collectionName(collectionName)
@@ -184,7 +184,7 @@ public class BaseClient implements Client {
         return result;
     }
 
-    UpdateResult updateEmbedding(String collectionName, Id id, Embedding embedding, String where) throws SDKException {
+    public UpdateResult updateEmbedding(String collectionName, Id id, Embedding embedding, String where) throws SDKException {
         String updateCommand = Objects.requireNonNull(
                         (UpdateCommandBuilder) CommandBuilderRegistry.getBuilder(CommandType.UPDATE)
                 ).collectionName(collectionName)
@@ -200,12 +200,28 @@ public class BaseClient implements Client {
         return result;
     }
 
-    SelectResult selectMetadata() throws SDKException {
+    public SelectResult selectMetadata() throws SDKException {
         return null;
     }
 
-    SelectResult selectText() throws SDKException {
-        return null;
+    public SelectResult selectText(String collectionName, Id id, int limit, int offset) throws SDKException {
+
+        String selectCommand = Objects.requireNonNull((SelectCommandBuilder) CommandBuilderRegistry.getBuilder(CommandType.SELECT))
+                .collectionName(collectionName)
+                .id(id)
+                .type(SelectType.TEXT)
+                .limit(limit)
+                .offset(offset)
+                .build();
+        SelectResult result = (SelectResult) this.dispatch(CommandType.SELECT, selectCommand);
+        if (result.error()) {
+            throw new SDKException("failed to select: " + result.getError().getMessage());
+        }
+        return result;
+    }
+
+    public SelectResult selectText(String collectionName, Id id) throws SDKException {
+        return this.selectText(collectionName, id, DEFAULT_SELECT_LIMIT, DEFAULT_SELECT_OFFSET);
     }
 
 }

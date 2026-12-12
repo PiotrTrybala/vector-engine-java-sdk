@@ -2,6 +2,7 @@ package pl.piotrtrybala.sdk.command.types;
 
 import pl.piotrtrybala.sdk.command.CommandBuilder;
 import pl.piotrtrybala.sdk.types.Id;
+import pl.piotrtrybala.sdk.types.SDKException;
 import pl.piotrtrybala.sdk.types.SelectType;
 
 import java.util.Arrays;
@@ -57,7 +58,7 @@ public class SelectCommandBuilder implements CommandBuilder {
     }
 
     @Override
-    public String build() throws Exception {
+    public String build() throws SDKException {
         String prefix = "SELECT ";
         if (type == SelectType.METADATA) {
             prefix += "METADATA " + Arrays.toString(metadata.toArray());
@@ -66,7 +67,7 @@ public class SelectCommandBuilder implements CommandBuilder {
         }
 
         if (collectionName == null) {
-            throw new Exception("missing collectionName parameter");
+            throw new SDKException("missing collectionName parameter");
         }
 
         prefix += "FROM " + collectionName;

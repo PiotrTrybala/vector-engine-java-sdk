@@ -47,4 +47,13 @@ public class BaseResult {
     public boolean error() {
         return this.status != Status.OK;
     }
+
+    @Override
+    public String toString() {
+        return "BaseResult{" +
+                "status=" + status +
+                ", error=" + error +
+                ", data=" + data +
+                '}';
+    }
 }
