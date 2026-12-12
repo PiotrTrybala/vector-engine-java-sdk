@@ -2,7 +2,7 @@ package pl.piotrtrybala.sdk.types;
 
 public interface Embedding  {
     Object getValue();
-    ContentType getType();
+    EmbeddingType getType();
 //    private final ContentType type;
 //    private final Object value;
 //

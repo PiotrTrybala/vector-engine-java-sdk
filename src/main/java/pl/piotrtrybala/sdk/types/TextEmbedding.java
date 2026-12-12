@@ -14,7 +14,7 @@ public class TextEmbedding implements Embedding {
     }
 
     @Override
-    public ContentType getType() {
-        return ContentType.TEXT;
+    public EmbeddingType getType() {
+        return EmbeddingType.TEXT;
     }
 }

@@ -1,11 +1,11 @@
 package pl.piotrtrybala.sdk.types;
 
-public enum ContentType {
+public enum EmbeddingType {
     TEXT("TEXT"),;
 
     private final String contentType;
 
-    ContentType(String contentType) {
+    EmbeddingType(String contentType) {
         this.contentType = contentType;
     }
 
