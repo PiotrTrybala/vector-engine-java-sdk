@@ -1,0 +1,19 @@
+package pl.piotrtrybala.sdk.types;
+
+public enum Error {
+    UNAUTHORIZED("you are not authorized to perform this action"),
+    INVALID_COMMAND("you provided invalid command syntax"),
+    AUTHENTICATION("failed to authenticate"),
+    HANDSHAKE("failed to handshake"),
+    QUERY("query should start with QUERY command");
+
+    private final String message;
+
+    Error(String message) {
+        this.message = message;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+}
