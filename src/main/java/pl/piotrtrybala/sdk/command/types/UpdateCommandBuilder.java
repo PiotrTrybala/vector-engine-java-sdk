@@ -78,14 +78,13 @@ public class UpdateCommandBuilder implements CommandBuilder {
             prefix += new String(data, StandardCharsets.UTF_8);
         }
         prefix += " ";
-
         if (id == null) {
             throw new Exception("missing id parameter");
         }
-
-        id.build();
-
-
-        return "";
+        prefix += " WHERE " + id.toString();
+        if (where != null) {
+            prefix += " " + where + ";";
+        }
+        return prefix;
     }
 }
