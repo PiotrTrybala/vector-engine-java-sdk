@@ -2,12 +2,13 @@ package pl.piotrtrybala.sdk.results.types;
 
 import pl.piotrtrybala.sdk.Utils;
 import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Parser;
 import pl.piotrtrybala.sdk.results.Result;
 
 import java.util.Arrays;
 import java.util.HashMap;
 
-public class InsertResult extends BaseResult implements Result<InsertResult> {
+public class InsertResult extends BaseResult implements Result, Parser<InsertResult> {
 
     private int id;
     private float[] vector;

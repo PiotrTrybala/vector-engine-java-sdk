@@ -1,9 +1,10 @@
 package pl.piotrtrybala.sdk.results.types;
 
 import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Parser;
 import pl.piotrtrybala.sdk.results.Result;
 
-public class UpdateResult extends BaseResult implements Result<UpdateResult> {
+public class UpdateResult extends BaseResult implements Result, Parser<UpdateResult> {
 
     public UpdateResult() {}
 

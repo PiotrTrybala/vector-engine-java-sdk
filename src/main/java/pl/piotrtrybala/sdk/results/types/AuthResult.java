@@ -1,11 +1,12 @@
 package pl.piotrtrybala.sdk.results.types;
 
 import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Parser;
 import pl.piotrtrybala.sdk.results.Result;
 
 import java.util.HashMap;
 
-public class AuthResult extends BaseResult implements Result<AuthResult> {
+public class AuthResult extends BaseResult implements Result, Parser<AuthResult> {
 
     private int userId;
     private String username;

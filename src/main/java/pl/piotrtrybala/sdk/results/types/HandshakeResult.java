@@ -1,9 +1,10 @@
 package pl.piotrtrybala.sdk.results.types;
 
 import pl.piotrtrybala.sdk.results.BaseResult;
+import pl.piotrtrybala.sdk.results.Parser;
 import pl.piotrtrybala.sdk.results.Result;
 
-public class HandshakeResult extends BaseResult implements Result<HandshakeResult> {
+public class HandshakeResult extends BaseResult implements Result, Parser<HandshakeResult> {
 
     public HandshakeResult() {}
 

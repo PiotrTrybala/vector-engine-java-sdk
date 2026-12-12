@@ -3,6 +3,7 @@ package pl.piotrtrybala.sdk.command.types;
 import pl.piotrtrybala.sdk.command.CommandBuilder;
 import pl.piotrtrybala.sdk.types.Id;
 import pl.piotrtrybala.sdk.types.Metadata;
+import pl.piotrtrybala.sdk.types.SDKException;
 import pl.piotrtrybala.sdk.types.UpdateType;
 
 import java.nio.charset.StandardCharsets;
@@ -50,14 +51,14 @@ public class UpdateCommandBuilder implements CommandBuilder {
     }
 
     @Override
-    public String build() throws Exception {
+    public String build() throws SDKException {
 
         if (collectionName == null) {
-            throw new Exception("missing collectionName parameter");
+            throw new SDKException("missing collectionName parameter");
         }
 
         if (type == null) {
-            throw new Exception("missing type parameter");
+            throw new SDKException("missing type parameter");
         }
 
         String prefix = "UPDATE " + collectionName + " TYPE " + type.toString() + " VALUE ";
@@ -65,21 +66,21 @@ public class UpdateCommandBuilder implements CommandBuilder {
         if (type == UpdateType.METADATA) {
 
             if (metadata == null) {
-                throw new Exception("missing metadata parameter");
+                throw new SDKException("missing metadata parameter");
             }
 
             prefix += metadata.build();
 
         } else {
             if (data == null) {
-                throw new Exception("missing data parameter");
+                throw new SDKException("missing data parameter");
             }
 
             prefix += new String(data, StandardCharsets.UTF_8);
         }
         prefix += " ";
         if (id == null) {
-            throw new Exception("missing id parameter");
+            throw new SDKException("missing id parameter");
         }
         prefix += " WHERE " + id.toString();
         if (where != null) {

@@ -28,10 +28,8 @@ public class CommandBuilderRegistry {
             case SELECT -> {
                 return new SelectCommandBuilder();
             }
-            default -> {
-                return null;
-            }
         }
+        return null;
     }
 
 }

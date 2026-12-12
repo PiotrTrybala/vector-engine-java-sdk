@@ -7,5 +7,6 @@ public enum CommandType {
     USE,
     INSERT,
     UPDATE,
-    SELECT
+    SELECT,
+    NONE
 }

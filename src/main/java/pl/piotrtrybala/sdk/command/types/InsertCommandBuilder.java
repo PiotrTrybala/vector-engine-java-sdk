@@ -2,6 +2,7 @@ package pl.piotrtrybala.sdk.command.types;
 
 import pl.piotrtrybala.sdk.command.CommandBuilder;
 import pl.piotrtrybala.sdk.embeddings.EmbeddingType;
+import pl.piotrtrybala.sdk.types.SDKException;
 
 import java.nio.charset.StandardCharsets;
 
@@ -29,17 +30,17 @@ public class InsertCommandBuilder implements CommandBuilder {
     }
 
     @Override
-    public String build() throws Exception {
+    public String build() throws SDKException {
 
         if (collectionName == null) {
-            throw new Exception("missing collectionName parameter");
+            throw new SDKException("missing collectionName parameter");
         }
         if (type == null) {
-            throw new Exception("missing type parameter");
+            throw new SDKException("missing type parameter");
         }
 
         if (data == null) {
-            throw new Exception("missing data parameter");
+            throw new SDKException("missing data parameter");
         }
 
         return "INSERT INTO " +
