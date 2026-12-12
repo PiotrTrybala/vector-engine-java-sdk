@@ -1,5 +1,9 @@
 package pl.piotrtrybala.sdk.types;
 
+import pl.piotrtrybala.sdk.Utils;
+
+import java.util.Arrays;
+
 public class Id {
     private final IdType type;
     private final Object value;
@@ -17,12 +21,13 @@ public class Id {
         return value;
     }
 
-    public String build() {
-
+    @Override
+    public String toString() {
         if (type == IdType.INT) {
-
+            return "id = " + (int) this.getValue();
         } else {
-
+            float[] vector = Utils.makeFloatArray(this.getValue());
+            return "vector = " + Arrays.toString(vector);
         }
     }
 }

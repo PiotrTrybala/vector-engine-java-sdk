@@ -3,13 +3,13 @@ package pl.piotrtrybala.sdk.types;
 public enum EmbeddingType {
     TEXT("TEXT"),;
 
-    private final String contentType;
+    private final String embeddingType;
 
-    EmbeddingType(String contentType) {
-        this.contentType = contentType;
+    EmbeddingType(String embeddingType) {
+        this.embeddingType = embeddingType;
     }
 
-    public String getContentType() {
-        return contentType;
+    public String getEmbeddingType() {
+        return embeddingType;
     }
 }

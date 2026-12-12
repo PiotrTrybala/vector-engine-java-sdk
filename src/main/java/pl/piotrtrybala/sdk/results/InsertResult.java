@@ -1,5 +1,7 @@
 package pl.piotrtrybala.sdk.results;
 
+import pl.piotrtrybala.sdk.Utils;
+
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -24,43 +26,9 @@ public class InsertResult extends BaseResult implements ResultBuilder<InsertResu
 
         HashMap<String, Object> data = result.getData();
 
-        int id = extractInt(data.get("id"));
-        float[] vector = extractFloatArray(data.get("vector"));
+        int id = Utils.makeInt(data.get("id"));
+        float[] vector = Utils.makeFloatArray(data.get("vector"));
         return new InsertResult(result, id, vector);
-    }
-
-    private int extractInt(Object raw) {
-        return switch (raw) {
-            case null -> throw new IllegalArgumentException("missing parameter: id");
-            case Number number -> Math.toIntExact(Math.round(number.doubleValue()));
-            case String str -> Integer.parseInt(str.trim());
-            default -> throw new IllegalArgumentException("unsupported type for 'id': " + raw.getClass().getName());
-        };
-    }
-
-    private static float[] extractFloatArray(Object raw) {
-        switch (raw) {
-            case null -> {
-                return null;
-            }
-            case float[] arr -> {
-                return arr;
-            }
-            case List<?> list -> {
-                float[] result = new float[list.size()];
-                for (int i = 0; i < list.size(); i++) {
-                    Object item = list.get(i);
-                    if (!(item instanceof Number number)) {
-                        throw new IllegalArgumentException("Non-numeric element in 'vector' at index " + i);
-                    }
-                    result[i] = number.floatValue();
-                }
-                return result;
-            }
-            default -> {
-            }
-        }
-        throw new IllegalArgumentException("Unsupported type for 'vector': " + raw.getClass().getName());
     }
 
     public int getId() {

@@ -3,6 +3,8 @@ package pl.piotrtrybala.sdk.command.types;
 import pl.piotrtrybala.sdk.command.CommandBuilder;
 import pl.piotrtrybala.sdk.types.EmbeddingType;
 
+import java.nio.charset.StandardCharsets;
+
 public class InsertCommandBuilder implements CommandBuilder {
 
     private String collectionName;
@@ -27,7 +29,25 @@ public class InsertCommandBuilder implements CommandBuilder {
     }
 
     @Override
-    public String build() {
-        return "";
+    public String build() throws Exception {
+
+        if (collectionName == null) {
+            throw new Exception("missing collectionName parameter");
+        }
+        if (type == null) {
+            throw new Exception("missing type parameter");
+        }
+
+        if (data == null) {
+            throw new Exception("missing data parameter");
+        }
+
+        return "INSERT INTO " +
+                collectionName +
+                " TYPE " +
+                type.getEmbeddingType() +
+                " BEGIN `" +
+                new String(data, StandardCharsets.UTF_8) +
+                " ` END;";
     }
 }
